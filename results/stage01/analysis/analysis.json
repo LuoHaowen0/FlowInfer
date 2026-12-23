@@ -1,0 +1,23 @@
+{
+  "data_kind": "gpu",
+  "mode": "formal",
+  "timeline_run_id": "01-M",
+  "run_ids": [
+    "01-S",
+    "01-M",
+    "02-M",
+    "02-S",
+    "03-S",
+    "03-M"
+  ],
+  "valid_runs": [
+    "01-M",
+    "01-S",
+    "02-M",
+    "02-S",
+    "03-M",
+    "03-S"
+  ],
+  "valid_runs_same_environment": true,
+  "mixed_runs_without_overlap": []
+}

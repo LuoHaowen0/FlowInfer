@@ -2,7 +2,19 @@
 
 基于动态请求调度与显存管理的轻量级大语言模型推理引擎设计与实现
 
-**当前阶段：方案设计。** 尚未完成引擎实现和 GPU 测试，暂无实测性能结论。
+**当前阶段 · A 组基线评测。** 单卡 PPU-ZW810E 完成 S/M 各三轮。每轮先对 16 条短请求的最大生成间隔取中位数，再汇总三轮，其中位数从 S 的 27.64 ms 增至 M 的 113.37 ms。长请求的预填充落在短请求的第一、第二个输出 token 之间。[阶段 01 数据与图表](results/stage01/analysis/)
+
+## 快速复现
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m benchmarks.workload --config configs/stage01.json --out workloads/stage01
+```
+
+CPU 环境可运行测试、生成轨迹和从原始日志重算表图。负载生成只下载固定模型版本的 tokenizer。单卡安装、冒烟、预跑、正式测量与分析命令见 [阶段 01 复现说明](docs/stage01.md)。
 
 ## 研究问题
 
@@ -13,7 +25,7 @@
 
 ## 实现范围
 
-以 [nano-vLLM](https://github.com/GeeeekExplorer/nano-vllm) 为基线，使用 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) 本地权重，在单张 NVIDIA GPU 上推理。计划复用上游模型执行、分页缓存和注意力实现，保留上游许可，记录基线提交号。自行实现调度策略、准入控制、负载回放和指标采集，分别验证效果。
+阶段 01 复用上游的模型执行、默认调度、分页缓存和注意力实现，新增请求轨迹、开放式回放、逐 token 观测、统计和测试。实测使用单卡 PPU 兼容栈和 BF16。动态调度与准入控制安排在后续阶段。[nano-vLLM 固定提交](https://github.com/GeeeekExplorer/nano-vllm/commit/bb823b3e06983d71485a8e1f23715ebd87d98ef8) · [MIT 许可](https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/LICENSE) · [Qwen3-0.6B 固定版本](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca)
 
 ## 实验设计
 

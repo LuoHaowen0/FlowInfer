@@ -1,0 +1,4 @@
+{
+  "observed_vs_upstream_ids_match": true,
+  "natural_output_excerpt": "Two common uses of a key-value cache are:\n\n1. **Storing and Retrieving Data Efficiently**: A key-value cache is used to store frequently accessed data in a way that allows for quick lookups and updates. This is useful in applications where a large number of similar keys exist and need to be accessed rapidly"
+}

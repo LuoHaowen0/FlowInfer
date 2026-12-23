@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "output_token_ids": {
+    "short-01": [
+      396,
+      75361,
+      287,
+      12884,
+      66432,
+      66432,
+      66432,
+      66432
+    ],
+    "long-01": [
+      10464,
+      92885,
+      3100,
+      44734,
+      2770,
+      1021,
+      7579,
+      296
+    ]
+  },
+  "initial_cache": {
+    "free_blocks": 2754,
+    "total_blocks": 2754
+  },
+  "final_cache": {
+    "free_blocks": 2754,
+    "total_blocks": 2754
+  },
+  "environment": {
+    "python": "3.12.3",
+    "os": "Linux",
+    "architecture": "x86_64",
+    "gpu": "PPU-ZW810E",
+    "gpu_memory_bytes": 103079215104,
+    "nvidia_drivers": [
+      "1.5.1-1d747a"
+    ],
+    "cuda": "13.0",
+    "precision": "torch.bfloat16",
+    "effective_max_model_len": 4096,
+    "kv_block_size": 256,
+    "total_kv_blocks": 2754,
+    "packages": {
+      "torch": "2.13.0+v0.1.0.ppu2.2.0",
+      "triton": "3.7.0+v0.1.0.ppu2.2.0",
+      "flash-attn": "2.7.4.post1+v0.2.0.ppu2.2.0",
+      "transformers": "4.57.1",
+      "nano-vllm": "0.2.0",
+      "tokenizers": "0.22.1",
+      "xxhash": "3.5.0",
+      "numpy": "2.2.6"
+    }
+  },
+  "gpu_peak_allocated_bytes": 82117376000,
+  "gpu_peak_reserved_bytes": 82225135616
+}

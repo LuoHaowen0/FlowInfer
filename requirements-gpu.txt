@@ -1,0 +1,9 @@
+# Install the CUDA build of torch and matching flash-attn first. See docs/stage01.md.
+-r requirements-dev.txt
+torch==2.8.0
+triton==3.4.0
+transformers==4.57.1
+flash-attn==2.8.3
+xxhash==3.5.0
+numpy==2.2.6
+nano-vllm @ git+https://github.com/GeeeekExplorer/nano-vllm.git@bb823b3e06983d71485a8e1f23715ebd87d98ef8

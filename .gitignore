@@ -20,3 +20,7 @@ checkpoints/
 *.key
 *.nsys-rep
 *.ncu-rep
+workloads/
+runs/
+.venv-gpu/
+.model-cache/
